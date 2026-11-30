@@ -24,6 +24,9 @@ export const metadata: Metadata = {
   title: "DriverXtra — Global Automotive Commerce Infrastructure",
   description:
     "Buy and sell vehicles, find parts, compare finance and insurance, and book automotive services — all in one governed global marketplace.",
+  verification: {
+    google: "Q9ob4guLvLPBIb8oNBxCvZM-7X79kGk6emDaSEvuEE4",
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
