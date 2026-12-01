@@ -373,8 +373,8 @@ export const megaMenus: MegaMenu[] = [
         items: [
           { label: "Liability / Third-Party", icon: ShieldCheck },
           { label: "Comprehensive", icon: Umbrella },
-          { label: "Collision / Own Damage", icon: CarFront },
-          { label: "Optional Protection", icon: ShieldPlus, note: "Market dependent" },
+          { label: "Collision / Own Damage", icon: CarFront, href: "/collision-own-damage" },
+          { label: "Optional Protection", icon: ShieldPlus, note: "Market dependent", href: "/optional-protection" },
         ],
       },
       {
@@ -422,7 +422,7 @@ export const megaMenus: MegaMenu[] = [
           { label: "Maintenance & Repair", icon: Wrench, href: "/maintenance-repair" },
           { label: "Inspection & Appraisal", icon: FileSearch, href: "/inspection-appraisal" },
           { label: "Tires & Installation", icon: CircleDot, href: "/tires-installation" },
-          { label: "Diagnostics", icon: Cpu },
+          { label: "Diagnostics", icon: Cpu, href: "/diagnostics" },
           { label: "Detailing & Cosmetics", icon: SprayCan },
         ],
       },
@@ -440,15 +440,15 @@ export const megaMenus: MegaMenu[] = [
         items: [
           { label: "Near Me", icon: MapPin },
           { label: "By Vehicle", icon: Car },
-          { label: "By Service Category", icon: Settings },
-          { label: "Available Today", icon: CalendarClock, note: "Near you" },
-          { label: "Browse Verified Providers", icon: Users },
+          { label: "By Service Category", icon: Settings, href: "/by-service-category" },
+          { label: "Available Today", icon: CalendarClock, note: "Near you", href: "/available-today" },
+          { label: "Browse Verified Providers", icon: Users, href: "/browse-verified-providers" },
         ],
       },
       {
         title: "Trust",
         items: [
-          { label: "Provider Verification", icon: ShieldCheck },
+          { label: "Provider Verification", icon: ShieldCheck, href: "/provider-verification" },
           { label: "Licensing / Insurance", icon: FileText },
           { label: "Verified-Transaction Reviews", icon: Star },
           { label: "Pricing Transparency", icon: Tag },
@@ -459,8 +459,8 @@ export const megaMenus: MegaMenu[] = [
         title: "For Providers",
         items: [
           { label: "Become a Service Provider", icon: UserPlus },
-          { label: "Provider Requirements", icon: ClipboardList },
-          { label: "Manage Bookings", icon: CalendarDays, note: "Signed in" },
+          { label: "Provider Requirements", icon: ClipboardList, href: "/provider-requirements" },
+          { label: "Manage Bookings", icon: CalendarDays, note: "Signed in", href: "/manage-bookings" },
           { label: "Business Dashboard", icon: ChartColumn },
         ],
       },

@@ -24,9 +24,6 @@ export const metadata: Metadata = {
   title: "DriverXtra — Global Automotive Commerce Infrastructure",
   description:
     "Buy and sell vehicles, find parts, compare finance and insurance, and book automotive services — all in one governed global marketplace.",
-  verification: {
-    google: "Q9ob4guLvLPBIb8oNBxCvZM-7X79kGk6emDaSEvuEE4",
-  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -38,6 +35,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       data-loading="true"
       suppressHydrationWarning
     >
+      <head>
+        {/* Hard-coded so it is always in the initial <head>; streamed metadata can land in <body> */}
+        <meta name="google-site-verification" content="Q9ob4guLvLPBIb8oNBxCvZM-7X79kGk6emDaSEvuEE4" />
+      </head>
       <body>
         {/* Without JavaScript the loader could never lift, so hide it and show content */}
         <noscript>
