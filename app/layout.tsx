@@ -4,7 +4,6 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SiteLoader from "@/components/layout/SiteLoader";
 import RouteProgress from "@/components/layout/RouteProgress";
-import HideOnRoutes from "@/components/layout/HideOnRoutes";
 import "./globals.css";
 
 const inter = Inter({
@@ -46,13 +45,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </noscript>
         <SiteLoader />
         <RouteProgress />
-        <HideOnRoutes>
-          <Header />
-        </HideOnRoutes>
+        <Header />
         <main>{children}</main>
-        <HideOnRoutes>
-          <Footer />
-        </HideOnRoutes>
+        <Footer />
       </body>
     </html>
   );
