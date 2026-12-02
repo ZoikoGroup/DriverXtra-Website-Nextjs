@@ -479,9 +479,9 @@ export const megaMenus: MegaMenu[] = [
       {
         title: "Sell & Operate",
         items: [
-          { label: "Dealers & Retailers", icon: Store },
-          { label: "Parts Sellers", icon: Settings },
-          { label: "Service Providers", icon: Wrench },
+          { label: "Dealers & Retailers", icon: Store, href: "/dealers-retailers" },
+          { label: "Parts Sellers", icon: Settings, href: "/parts-sellers" },
+          { label: "Service Providers", icon: Wrench, href: "/service-providers" },
           { label: "OEMs / Distributors", icon: Factory },
         ],
       },
