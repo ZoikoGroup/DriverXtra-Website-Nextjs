@@ -371,6 +371,9 @@ const pageLinks: Record<string, string> = {
   "List a Vehicle": "/list-and-manage",
   "Check Offer Availability": "/instant-offer",
   // Dealers and retailers footer
+  "Dealers & Retailers": "/dealers-retailers",
+  "Parts Sellers": "/parts-sellers",
+  "Service Providers": "/service-providers",
   "Dealer Solutions" :"/dealer-solutions",
   "Open a Dealer Storefront":"/open-a-dealer-storefront",
   "Dealer Verification":"/dealer-verification",
