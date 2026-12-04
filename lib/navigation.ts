@@ -165,6 +165,8 @@ export const footerColumns: LinkGroup[] = [
       "Report a Listing",
       "Report Fraud",
       "Disputes & Appeals",
+       "Business Verified",     
+    "Certified Partner", 
     ],
   },
   {
@@ -408,6 +410,8 @@ const pageLinks: Record<string, string> = {
   "Lifecycle Analytics": "/lifecycle-analytics",
   "Enterprise Contact": "/enterprise-contact",
   "How Verification Works":"/how-it-works",
+  "Business Verified": "/business-verified",
+  "Certified Partner": "/certified-partner",
   "Inventory & Catalog Integrations":"/inventory-catalog-integrations",
   "Security & Integration Guidance":"/security-integration-guidance",
   "Buyer Safety":"/trust-buyer-safety",
