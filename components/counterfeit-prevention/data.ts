@@ -1,7 +1,7 @@
 import type { Faq } from "@/components/ui/FaqSection";
 
 export const statuses = [
-  { icon: "shield", title: "Seller identity status", text: "About the seller account — not every item it sells.", link: { label: "Verified Seller", key: "Verified Parts Sellers" } },
+  { icon: "shield", title: "Seller identity status", text: "About the seller account — not every item it sells.", link: { label: "Verified Seller", key: "Verified Seller" } },
   { icon: "file", title: "Item claim", text: "What's claimed about this specific part, and whether it's backed by evidence." },
   { icon: "flag", title: "Reported concern", text: "Someone raised a concern. It's under review — not a finding." },
   { icon: "alert", title: "Safety action", text: "A listing paused or restricted for safety after review." },

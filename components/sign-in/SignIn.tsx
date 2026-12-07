@@ -230,7 +230,7 @@ export default function SignIn() {
                   Remember me for 30 days
                 </label>
                 <Link
-                  href="#"
+                  href="/account-security#recovery"
                   className="font-medium text-[#E0A200] hover:underline"
                 >
                   Forgot password?
