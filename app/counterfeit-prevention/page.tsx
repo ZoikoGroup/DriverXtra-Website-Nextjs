@@ -172,6 +172,9 @@ export default function CounterfeitPreventionPage() {
                   <Link href={hrefFor("Parts Authenticity & Anti-Counterfeit")} className={smallLink}>
                     Parts Authenticity
                   </Link>
+                  <Link href={hrefFor("Prohibited Content")} className={smallLink}>
+                    Prohibited Content
+                  </Link>
                 </p>
               </article>
             </Reveal>
