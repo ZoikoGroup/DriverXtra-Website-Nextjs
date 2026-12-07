@@ -52,6 +52,12 @@ export default function PrivacySection() {
               >
                 Report suspicious document requests
               </Link>
+              <Link
+                href="/secure-document-exchange"
+                className="mt-2 block text-xs font-semibold text-blue-700 underline underline-offset-2 hover:text-blue-900"
+              >
+                Share documents with a buyer or seller securely
+              </Link>
             </div>
           </Reveal>
         </div>

@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { Plus, X, Check, AlertTriangle } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
 import SectionTitle, { container } from "@/components/ui/SectionTitle";
@@ -183,6 +184,12 @@ export default function SignsWorthACloserLookSection({
             <p className="mt-2 text-xs leading-relaxed text-slate-500 sm:text-sm max-w-4xl">
               {safetyNoticeDescription}
             </p>
+            <Link
+              href="/counterfeit-prevention#report"
+              className="mt-3 inline-block text-xs font-semibold text-blue-700 underline underline-offset-2 transition-colors hover:text-gold sm:text-sm"
+            >
+              Report a suspected counterfeit or unsafe part
+            </Link>
           </div>
         </Reveal>
       </div>
