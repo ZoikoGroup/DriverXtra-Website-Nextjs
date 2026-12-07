@@ -1,9 +1,14 @@
 import { redirect } from "next/navigation";
-import { findBrand } from "@/components/brands/data";
+import { brands, findBrand } from "@/components/brands/data";
 
 type PageProps = {
   params: Promise<{ brand: string }>;
 };
+
+/** Pre-builds every brand (same slug format as the home page tiles) so the static export used by Jenkins works. */
+export function generateStaticParams() {
+  return brands.map((b) => ({ brand: b.name.toLowerCase().replace(/\s+/g, "-") }));
+}
 
 /**
  * /brands/<name> (used by the home page brand tiles) → that brand's vehicles.
