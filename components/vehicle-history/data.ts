@@ -1,214 +1,191 @@
-import {
-  FileText,
-  Gauge,
-  Lock,
-  Search,
-  ShieldAlert,
-  TriangleAlert,
-  UserRound,
-  Wrench,
-  type LucideIcon,
-} from "lucide-react";
-import type { Faq } from "@/components/ui/FaqSection";
-import type { RelatedLink } from "@/components/ui/RelatedLinksSection";
-import type { RegionName } from "@/lib/region";
-
-const img = (name: string) => `/images/vehicle-history/${name}.webp`;
-
-/* ---------- Quick links ---------- */
-
-export const quickLinks = [
-  { label: "Understand reports", href: "#coverage", image: img("nav-understand-reports"), alt: "Vehicle documents on a desk" },
-  { label: "Check VIN or registration", href: "#identifier", image: img("nav-check-vin"), alt: "A car parked on a street" },
-  { label: "Review recalls", href: "#official-checks", image: img("nav-review-recalls"), alt: "A padlock on a keyboard" },
-  { label: "Inspect in person", href: "#checklist", image: img("nav-inspect-in-person"), alt: "A technician inspecting a car" },
-];
-
-/* ---------- Coverage ---------- */
-
-export const coverageItems: { title: string; text: string; icon: LucideIcon }[] = [
-  { title: "Title and branding records", text: "Look for recorded salvage, flood or other title brands where your market offers them.", icon: FileText },
-  { title: "Odometer and mileage records", text: "Compare dated readings and investigate differences in distance units or sequence.", icon: Gauge },
-  { title: "Accident and damage records", text: "Some incidents may be absent even when damage occurred.", icon: TriangleAlert },
-  { title: "Registration and keeper history", text: "Availability varies. Personal keeper information is not displayed here.", icon: UserRound },
-  { title: "Service and inspection history", text: "Recorded service events do not replace a qualified independent inspection.", icon: Wrench },
-  { title: "Theft and loss records", text: "A source can only report what it holds, as of the date it was checked.", icon: Lock },
-  { title: "Safety recalls", text: "Check the appropriate official or manufacturer service. A zero result is not a universal safety guarantee.", icon: ShieldAlert },
-  { title: "Independent inspection", text: "Evaluates current condition — evidence a history report can't give.", icon: Search },
-];
-
-/* ---------- Identifier ---------- */
-
-export const identifierTips = [
-  "Check the number on the vehicle against the official documents before using a lookup.",
-  "On many modern vehicles the VIN is visible at the base of the windscreen and on the driver's door pillar.",
-  "In the UK, number plate and V5C records have different uses from a VIN.",
-];
-
-const VIN_VALUES: Record<string, number> = {
-  A: 1, B: 2, C: 3, D: 4, E: 5, F: 6, G: 7, H: 8, J: 1, K: 2, L: 3, M: 4, N: 5,
-  P: 7, R: 9, S: 2, T: 3, U: 4, V: 5, W: 6, X: 7, Y: 8, Z: 9,
-};
-const VIN_WEIGHTS = [8, 7, 6, 5, 4, 3, 2, 10, 0, 9, 8, 7, 6, 5, 4, 3, 2];
-
-export type VinResult = { ok: boolean; message: string; note?: string };
-
-/** Format-only VIN check (ISO 3779). Nothing is looked up or sent anywhere. */
-export function checkVin(raw: string): VinResult {
-  const vin = raw.replace(/[\s-]/g, "").toUpperCase();
-  if (!vin) return { ok: false, message: "Enter a VIN to check its format." };
-  if (/[IOQ]/.test(vin)) return { ok: false, message: "A VIN never contains the letters I, O or Q. Check for 1 or 0 instead." };
-  if (!/^[A-Z0-9]+$/.test(vin)) return { ok: false, message: "A VIN only uses letters and numbers." };
-  if (vin.length !== 17) return { ok: false, message: `A VIN has 17 characters — this one has ${vin.length}.` };
-
-  const sum = [...vin].reduce((acc, ch, i) => acc + (/\d/.test(ch) ? Number(ch) : VIN_VALUES[ch]) * VIN_WEIGHTS[i], 0);
-  const expected = sum % 11 === 10 ? "X" : String(sum % 11);
-  return {
-    ok: true,
-    message: `${vin} is a well-formed 17-character VIN.`,
-    note:
-      vin[8] === expected
-        ? "Its check digit (9th character) is also valid under the North American scheme."
-        : "Its 9th character doesn't match the North American check digit. That's normal for many vehicles built for other markets.",
-  };
-}
-
-/* ---------- Official checks by market ---------- */
-
-export type OfficialService = { name: string; text: string; href: string };
-
-export const officialChecks: Record<RegionName, OfficialService[]> = {
-  "United Kingdom": [
-    { name: "DVLA vehicle enquiry", text: "Tax and MOT status, first registration date and basic vehicle details.", href: "https://www.gov.uk/get-vehicle-information-from-dvla" },
-    { name: "MOT history (DVSA)", text: "Past MOT results, recorded mileage and advisories.", href: "https://www.gov.uk/check-mot-history" },
-    { name: "Vehicle recall check (DVSA)", text: "Outstanding safety recalls by make, model and VIN.", href: "https://www.gov.uk/check-vehicle-recall" },
-  ],
-  "United States": [
-    { name: "NHTSA recall lookup", text: "Unrepaired safety recalls by VIN.", href: "https://www.nhtsa.gov/recalls" },
-    { name: "NMVTIS", text: "Title, brand and total-loss history from approved data providers.", href: "https://vehiclehistory.bja.ojp.gov/" },
-    { name: "NICB VINCheck", text: "Reported theft and some total-loss records.", href: "https://www.nicb.org/vincheck" },
-  ],
-  Canada: [
-    { name: "Transport Canada recalls", text: "Motor vehicle safety recall database.", href: "https://tc.canada.ca/" },
-    { name: "Provincial registry", text: "Lien and registration searches are run by each province or territory.", href: "https://www.canada.ca/" },
-  ],
-  Germany: [
-    { name: "KBA recall database", text: "Recalls registered with the Federal Motor Transport Authority.", href: "https://www.kba.de/" },
-  ],
-  France: [
-    { name: "HistoVec", text: "Official vehicle history from registration records, shared by the seller.", href: "https://histovec.interieur.gouv.fr/" },
-  ],
-  India: [
-    { name: "VAHAN (Parivahan)", text: "Registration details from the national vehicle register.", href: "https://vahan.parivahan.gov.in/" },
-  ],
-  Australia: [
-    { name: "PPSR vehicle search", text: "Finance owing, stolen and written-off records.", href: "https://www.ppsr.gov.au/" },
-    { name: "Product Safety Australia", text: "Vehicle safety recalls.", href: "https://www.productsafety.gov.au/" },
-  ],
-  UAE: [
-    { name: "RTA vehicle services", text: "Registration and vehicle services in Dubai. Other emirates run their own services.", href: "https://www.rta.ae/" },
-  ],
+export type ReportAnswerCard = {
+  label: string;
+  dotClass: string;
+  textClass: string;
+  lines: string[];
 };
 
-/* ---------- Mixed results ---------- */
+export const FOUR_REPORT_ANSWERS: ReportAnswerCard[] = [
+  {
+    label: "Record reported",
+    dotClass: "bg-[#0F7B55]",
+    textClass: "text-[#0F7B55]",
+    lines: ["A source reported an event —", "shown with its date and source."],
+  },
+  {
+    label: "No record reported",
+    dotClass: "border border-[#98A2B3] bg-white",
+    textClass: "text-[#4A5670]",
+    lines: [
+      "A covered source was checked",
+      "and returned nothing of that",
+      "type, as of a stated time.",
+    ],
+  },
+  {
+    label: "Not covered",
+    dotClass: "border border-[#98A2B3] bg-white",
+    textClass: "text-[#4A5670]",
+    lines: [
+      "No source was checked for this",
+      "type. You know nothing either",
+      "way.",
+    ],
+  },
+  {
+    label: "Source unavailable",
+    dotClass: "bg-[#B42318]",
+    textClass: "text-[#B42318]",
+    lines: ["The source couldn't be", "reached. Nothing is assumed."],
+  },
+];
 
-export type ResultStatus = "Unknown" | "Conflicting" | "Partial" | "Limited scope" | "Stale";
+export type ScenarioKey = "full" | "partial" | "disagree";
+export type VinMatchKey = "match" | "mismatch";
 
-export const statusTone: Record<ResultStatus, { dot: string; text: string }> = {
-  Unknown: { dot: "border border-slate-400 bg-white", text: "text-slate-500" },
-  Conflicting: { dot: "bg-red-600", text: "text-red-700" },
-  Partial: { dot: "bg-amber-500", text: "text-amber-700" },
-  "Limited scope": { dot: "bg-amber-500", text: "text-amber-700" },
-  Stale: { dot: "bg-amber-500", text: "text-amber-700" },
+export type MileageRow = {
+  date: string;
+  reading: string;
+  source: string;
+  anomalyNote?: string;
 };
 
-export const mixedResults: { title: string; returned: string; meaning: string; status: ResultStatus }[] = [
-  { title: "Title-source status", returned: "No record returned", meaning: 'Unknown title history in this dataset — not a "clean title".', status: "Unknown" },
-  { title: "Odometer", returned: "2020: 35,000 miles → 2022: 30,000 miles", meaning: "Potential inconsistency. Verify dates, units and any instrument replacement.", status: "Conflicting" },
-  { title: "Accident source", returned: "No incident entries returned", meaning: "No incident reported to this source. Can't infer accident-free.", status: "Unknown" },
-  { title: "Salvage / total loss", returned: 'One source "not reported", another "unknown"', meaning: "Partial and uncertain — not reducible to a single pass mark.", status: "Conflicting" },
-  { title: "Service history", returned: "One maintenance record, date unknown", meaning: "Incomplete maintenance history. Recommend an inspection.", status: "Partial" },
-  { title: "Recall lookup", returned: "No unrepaired recall in scoped lookup", meaning: "None from that check as of the lookup date; broader recall limits apply.", status: "Limited scope" },
-  { title: "Identity check", returned: "Registration and identifier don't match", meaning: "Stop. Compare the vehicle and documents manually.", status: "Conflicting" },
-  { title: "Report freshness", returned: "Fetched 11 months ago", meaning: "This source may be out of date. Use the latest official service before deciding.", status: "Stale" },
+export const EXAMPLE_MILEAGE_ROWS: MileageRow[] = [
+  { date: "Mar 2021", reading: "12,410 mi", source: "Service record" },
+  { date: "Apr 2022", reading: "21,980 mi", source: "MOT test" },
+  {
+    date: "Apr 2023",
+    reading: "19,200 mi",
+    source: "MOT test",
+    anomalyNote: "Lower than previous",
+  },
+  { date: "Apr 2024", reading: "38,560 mi", source: "MOT test" },
 ];
 
-/* ---------- Checklist ---------- */
+export type SourceLimitRow = {
+  source: string;
+  canShow: string;
+  cantShow: string;
+};
 
-export const checklistItems = [
-  "Confirm the VIN, registration and documents match the car.",
-  "Review title/ownership documents and dated records available for your market.",
-  "Check official recall information and arrange a qualified independent inspection.",
-  "Verify seller and payment instructions before sharing funds or personal data.",
-];
-
-/* ---------- FAQ ---------- */
-
-export const vehicleHistoryFaqs: Faq[] = [
+export const SOURCES_AND_LIMITS: SourceLimitRow[] = [
   {
-    q: "What is a vehicle history report?",
-    a: "A compilation of records that selected public and private sources have about a vehicle. Depending on the provider and market, it may include recorded title or salvage information, mileage, total-loss events and some incidents. It does not capture every event.",
+    source: "VIN decode",
+    canShow: "Make, model, year and specification",
+    cantShow: "Ownership or the car's condition",
   },
   {
-    q: "Does a clean-looking report mean a vehicle has never been in an accident?",
-    a: "No. Many accidents are never reported to the sources a report uses. An empty section only means no record was returned from those sources.",
+    source: "Title or registration records",
+    canShow: "A specific brand reported by an authority",
+    cantShow: "That no other jurisdiction has a record",
   },
   {
-    q: "Can a history report prove that a car is safe?",
-    a: "No. A report describes past records, not current condition. A qualified independent inspection and an official recall check are still needed.",
+    source: "Mileage readings",
+    canShow: "A dated reading and any anomaly",
+    cantShow: "Fraud, from a discrepancy alone",
   },
   {
-    q: "How do I find a VIN?",
-    a: "Look at the base of the windscreen on the driver's side, the driver's door pillar, and the registration documents. All of them should show the same 17-character number.",
+    source: "Insurance or accident data",
+    canShow: "A reported loss or incident",
+    cantShow: "Every crash, the damage extent or repair quality",
   },
   {
-    q: "What should I do if odometer records do not match?",
-    a: "Pause the purchase. Ask the seller for an explanation and evidence such as service invoices or an instrument-replacement record, and check for unit differences between miles and kilometres.",
+    source: "Official recall source",
+    canShow: "Open recalls as of a check time",
+    cantShow: "That future recalls won't happen",
   },
   {
-    q: "Is seller verification the same as vehicle history verification?",
-    a: "No. Seller verification checks who the seller is. Vehicle history is a separate set of records about the vehicle itself.",
+    source: "Seller documents",
+    canShow: "The seller's claim, awaiting checks",
+    cantShow: "The same weight as an independent record",
   },
   {
-    q: "Where can I check recalls?",
-    a: "Use the official service for your market, listed under Official checks by market, or the manufacturer's recall lookup with the vehicle's VIN.",
-  },
-  {
-    q: "Do I need a history report if I have an inspection?",
-    a: "They answer different questions. An inspection shows current condition; a history report can reveal recorded past events, like title brands or mileage gaps, that an inspection might miss.",
-  },
-  {
-    q: "Will DriverXtra provide a paid report?",
-    a: "Not on this page. Where a listing includes a history report, it comes from a named provider and shows when it was fetched.",
-  },
-  {
-    q: "What if a vehicle or provider report appears incorrect?",
-    a: "Contact the report provider to dispute the record. If the listing itself is misleading, use Report a Listing Concern so our team can review it.",
+    source: "Independent inspection",
+    canShow: "What an inspector found on a date",
+    cantShow: "The vehicle's history or future reliability",
   },
 ];
 
-/* ---------- Related ---------- */
+export const BEFORE_YOU_BUY_ITEMS: string[] = [
+  "Match the VIN on the car, the logbook and the listing",
+  "Get an independent inspection from a qualified mechanic",
+  "Check recalls with the official authority for your country",
+  "Ask about any mileage discrepancy and see service records",
+  "Never pay before you've seen the car and its documents",
+];
 
-export const relatedLinks: RelatedLink[] = [
+export const OFFICIAL_SOURCE_LINKS = [
   {
-    title: "How Verification Works",
-    text: "What seller badges cover.",
-    image: "/images/verified-seller-inventory/vehicle-history.webp",
-    alt: "Documents being checked",
-    href: "/dealer-verification",
+    label: "GOV.UK: Check MOT history",
+    href: "https://www.gov.uk/check-mot-history",
   },
   {
-    title: "Buyer Safety",
-    text: "Checks before you pay.",
-    image: img("related-buyer-safety"),
-    alt: "A buyer looking at a car",
-    href: "/trust-buyer-safety",
+    label: "GOV.UK: Check a vehicle recall",
+    href: "https://www.gov.uk/check-vehicle-recall",
   },
   {
-    title: "Verified Seller Inventory",
-    text: "Vehicles from verified sellers.",
-    image: img("related-verified-sellers"),
-    alt: "A dealer forecourt",
-    href: "/verified-seller-inventory",
+    label: "NHTSA: Recalls (US)",
+    href: "https://www.nhtsa.gov/recalls",
+  },
+  {
+    label: "NMVTIS (US)",
+    href: "https://vehiclehistory.bja.ojp.gov/",
+  },
+];
+
+export type VehicleHistoryFaqItem = {
+  q: string;
+  aLines: string[];
+};
+
+export const VEHICLE_HISTORY_FAQS: VehicleHistoryFaqItem[] = [
+  {
+    q: "Does DriverXtra provide vehicle history reports?",
+    aLines: [
+      "Not yet. No history provider is connected. This page explains how history information",
+      "would be shown, and what it can and can't tell you.",
+    ],
+  },
+  {
+    q: "What does “No record reported” mean?",
+    aLines: [
+      "It means a covered source was checked as of the stated date and time and returned nothing of that type. It does not prove an event never happened or wasn't reported elsewhere.",
+    ],
+  },
+  {
+    q: "What's the difference between “no record” and “not covered”?",
+    aLines: [
+      "“No record reported” means an applicable source was queried and returned no entry. “Not covered” means no source was queried for that category at all, so nothing is known either way.",
+    ],
+  },
+  {
+    q: "If no records are reported, is the car guaranteed?",
+    aLines: [
+      "No. History reports only reflect events reported to the checked sources. Unreported damage, mechanical wear, and current condition require a physical, independent inspection.",
+    ],
+  },
+  {
+    q: "Why might mileage readings disagree?",
+    aLines: [
+      "A lower reading could reflect a clerical typo (such as transposed digits or miles vs. kilometres) or odometer tampering. A discrepancy is a reason to ask questions and check service records — not proof of fraud by itself.",
+    ],
+  },
+  {
+    q: "What if the VIN doesn't match?",
+    aLines: [
+      "Stop and verify the VIN directly on the vehicle's chassis/windscreen plate and registration logbook before proceeding. Do not pay if the VIN on the car, documents, and listing don't match.",
+    ],
+  },
+  {
+    q: "Can a seller change a history record?",
+    aLines: [
+      "No. A seller can update an incorrect VIN on their listing or submit evidence to challenge a record, but only the underlying reporting source can correct its own record.",
+    ],
+  },
+  {
+    q: "Where do I check recalls?",
+    aLines: [
+      "Always check official national recall databases directly — such as GOV.UK in the United Kingdom or NHTSA in the United States — as recall status can change after a report was generated.",
+    ],
   },
 ];
