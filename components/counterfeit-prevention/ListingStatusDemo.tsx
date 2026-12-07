@@ -93,7 +93,7 @@ export default function ListingStatusDemo() {
           </p>
           <p className="mt-1 text-[11px] text-slate-500">
             Fitment is checked separately.{" "}
-            <Link href={hrefFor("Fitment Help")} className="underline underline-offset-2 transition-colors hover:text-gold">
+            <Link href={hrefFor("Fitment Confidence")} className="underline underline-offset-2 transition-colors hover:text-gold">
               Fitment Confidence
             </Link>
           </p>

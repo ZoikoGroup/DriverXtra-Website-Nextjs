@@ -163,7 +163,7 @@ export default function CounterfeitPreventionPage() {
                   ))}
                 </ul>
                 <p className="mt-3 flex flex-wrap gap-3">
-                  <Link href={hrefFor("Verified Parts Sellers")} className={smallLink}>
+                  <Link href={hrefFor("Parts Seller Verification")} className={smallLink}>
                     Parts Seller Verification
                   </Link>
                   <Link href={hrefFor("Disputes & Appeals")} className={smallLink}>

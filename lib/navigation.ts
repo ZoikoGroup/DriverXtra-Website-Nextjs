@@ -427,6 +427,12 @@ const pageLinks: Record<string, string> = {
   "Secure Document Exchange": "/secure-document-exchange",
   "Counterfeit Prevention": "/counterfeit-prevention",
   "Account Security": "/account-security",
+  "Identity Verified": "/identity-verified",
+  "Verified Seller": "/verified-seller",
+  "Parts Seller Verification": "/parts-seller-verification",
+  "Fitment Confidence": "/fitment-confidence",
+  "Secure Payments": "/secure-payments",
+  "Escrow — where applicable": "/escrow-where-applicable",
   // Company & Support footer column
   "Press & Media": "/press-media",
   "Ownership Cost Guides":"/ownership-cost-guides",
