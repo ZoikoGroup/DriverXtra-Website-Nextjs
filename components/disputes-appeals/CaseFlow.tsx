@@ -101,6 +101,9 @@ export default function CaseFlow() {
                     </p>
                     <PrepareList items={situation.prepare} />
                     <div className="mt-4 flex flex-wrap gap-3">
+                      <Link href={hrefFor("Payment / Order Support")} className={ghostBtn}>
+                        Payment &amp; Order Support
+                      </Link>
                       <a href="#other-options" className={ghostBtn}>
                         See your other options
                       </a>

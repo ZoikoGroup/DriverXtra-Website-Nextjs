@@ -166,6 +166,12 @@ export default function AccountSecurityPage() {
                   Help Center
                 </Link>
               </p>
+              <p className="mt-2 text-[13px] text-slate-600">
+                Problem with an identity check instead?{" "}
+                <Link href={hrefFor("Identity Support")} className={textLink}>
+                  Identity Support
+                </Link>
+              </p>
             </Reveal>
           </div>
         </div>
