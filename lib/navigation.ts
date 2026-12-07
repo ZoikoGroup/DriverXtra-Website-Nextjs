@@ -167,6 +167,7 @@ export const footerColumns: LinkGroup[] = [
       "Disputes & Appeals",
       "Secure Document Exchange",
       "Counterfeit Prevention",
+      "Account Security",
        "Business Verified",     
     "Certified Partner", 
     ],
@@ -425,6 +426,7 @@ const pageLinks: Record<string, string> = {
   "Disputes & Appeals":"/disputes-appeals",
   "Secure Document Exchange": "/secure-document-exchange",
   "Counterfeit Prevention": "/counterfeit-prevention",
+  "Account Security": "/account-security",
   // Company & Support footer column
   "Press & Media": "/press-media",
   "Ownership Cost Guides":"/ownership-cost-guides",
