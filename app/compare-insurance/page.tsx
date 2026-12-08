@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import FaqSection from "@/components/ui/FaqSection";
 import Reveal from "@/components/ui/Reveal";
 import BgImage from "@/components/ui/BgImage";
@@ -9,22 +8,19 @@ import SectionTitle, { Eyebrow, container } from "@/components/ui/SectionTitle";
 import CompareCards from "@/components/compare-insurance/CompareCards";
 import InsuranceWizard from "@/components/compare-insurance/InsuranceWizard";
 import InsuranceTabBar from "@/components/compare-insurance/InsuranceTabBar";
-import { faqs, fairness, howItWorks, legacyTabHref } from "@/components/compare-insurance/data";
+import { faqs, fairness, howItWorks } from "@/components/compare-insurance/data";
 import { hrefFor } from "@/lib/navigation";
+import LegacyTabRedirect from "@/components/url-params/LegacyTabRedirect";
 
 export const metadata: Metadata = {
   title: "Compare Insurance — DriverXtra",
   description: "Understand coverage, pricing concepts and actual providers before a supported vehicle-insurance comparison.",
 };
 
-export default async function CompareInsurancePage({ searchParams }: { searchParams: Promise<{ tab?: string }> }) {
-  const { tab } = await searchParams;
-  // Old in-page tab links now go to their own pages.
-  const legacy = legacyTabHref(tab);
-  if (legacy) redirect(legacy);
-
+export default function CompareInsurancePage() {
   return (
     <>
+      <LegacyTabRedirect />
       <section className="relative overflow-hidden bg-navy text-white">
         <BgImage src="/images/home/hero-bg.jpeg" className="opacity-20" />
         <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/95 to-navy/80" />

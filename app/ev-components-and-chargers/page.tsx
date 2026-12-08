@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import FaqSection from "@/components/ui/FaqSection";
 import ExplainerCards from "@/components/ui/ExplainerCards";
-import EvBrowser from "@/components/ev-components/EvBrowser";
-import { isVehicleId } from "@/components/parts/data";
 import { labelQuestions } from "@/components/parts/vin-data";
 import type { Faq } from "@/components/ui/FaqSection";
+import EvFromUrl from "@/components/url-params/EvFromUrl";
 
 export const metadata: Metadata = {
   title: "EV Components & Chargers — DriverXtra",
@@ -31,16 +30,10 @@ const faqs: Faq[] = [
   },
 ];
 
-type PageProps = {
-  searchParams: Promise<{ vehicle?: string }>;
-};
-
-export default async function EvComponentsPage({ searchParams }: PageProps) {
-  const { vehicle } = await searchParams;
-
+export default function EvComponentsPage() {
   return (
     <>
-      <EvBrowser initialVehicle={isVehicleId(vehicle) ? vehicle : undefined} />
+      <EvFromUrl />
       <ExplainerCards
         eyebrow="Reading a part listing"
         title="Each label answers a different question"

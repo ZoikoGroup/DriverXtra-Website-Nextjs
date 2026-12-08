@@ -5,18 +5,16 @@ import Reveal from "@/components/ui/Reveal";
 import BgImage from "@/components/ui/BgImage";
 import SectionTitle, { Eyebrow, container } from "@/components/ui/SectionTitle";
 import InsuranceTabBar from "@/components/compare-insurance/InsuranceTabBar";
-import DisclosureFinder, { PrintButton } from "@/components/insurance-disclosures/DisclosureFinder";
-import { faqs, topics } from "@/components/insurance-disclosures/data";
+import { PrintButton } from "@/components/insurance-disclosures/DisclosureFinder";
+import { faqs } from "@/components/insurance-disclosures/data";
+import DisclosureFinderFromUrl from "@/components/url-params/DisclosureFinderFromUrl";
 
 export const metadata: Metadata = {
   title: "Insurance Disclosures — DriverXtra",
   description: "Locate important disclosure topics before you continue toward a provider or policy.",
 };
 
-export default async function InsuranceDisclosuresPage({ searchParams }: { searchParams: Promise<{ topic?: string }> }) {
-  const { topic } = await searchParams;
-  const initialTopic = topics.some((t) => t.id === topic) ? topic : undefined;
-
+export default function InsuranceDisclosuresPage() {
   return (
     <>
       <section className="relative overflow-hidden bg-navy text-white print:hidden">
@@ -66,7 +64,7 @@ export default async function InsuranceDisclosuresPage({ searchParams }: { searc
               <PrintButton />
             </Reveal>
           </div>
-          <DisclosureFinder initialTopic={initialTopic} />
+          <DisclosureFinderFromUrl />
         </div>
       </section>
 

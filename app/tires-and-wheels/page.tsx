@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import FaqSection from "@/components/ui/FaqSection";
 import ExplainerCards from "@/components/ui/ExplainerCards";
-import TyresBrowser from "@/components/tires-and-wheels/TyresBrowser";
-import { isVehicleId } from "@/components/parts/data";
 import { labelQuestions } from "@/components/parts/vin-data";
 import { faqs } from "@/components/tires-and-wheels/data";
+import TyresFromUrl from "@/components/url-params/TyresFromUrl";
 
 export const metadata: Metadata = {
   title: "Tires & Wheels — DriverXtra",
@@ -12,16 +11,10 @@ export const metadata: Metadata = {
     "Find tire and wheel options by vehicle details or product specifications — size, season, diameter and bolt pattern. Confirm fitment before ordering.",
 };
 
-type PageProps = {
-  searchParams: Promise<{ vehicle?: string }>;
-};
-
-export default async function TiresAndWheelsPage({ searchParams }: PageProps) {
-  const { vehicle } = await searchParams;
-
+export default function TiresAndWheelsPage() {
   return (
     <>
-      <TyresBrowser initialVehicle={isVehicleId(vehicle) ? vehicle : undefined} />
+      <TyresFromUrl />
       <ExplainerCards
         eyebrow="Reading a part listing"
         title="Each label answers a different question"

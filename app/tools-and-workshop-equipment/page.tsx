@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 import ExplainerCards from "@/components/ui/ExplainerCards";
-import ToolsBrowser from "@/components/tools/ToolsBrowser";
-import { isVehicleId } from "@/components/parts/data";
 import { labelQuestions } from "@/components/parts/vin-data";
+import ToolsFromUrl from "@/components/url-params/ToolsFromUrl";
 
 export const metadata: Metadata = {
   title: "Tools & Workshop Equipment — DriverXtra",
@@ -30,16 +29,10 @@ const faqs: Faq[] = [
   },
 ];
 
-type PageProps = {
-  searchParams: Promise<{ vehicle?: string }>;
-};
-
-export default async function ToolsPage({ searchParams }: PageProps) {
-  const { vehicle } = await searchParams;
-
+export default function ToolsPage() {
   return (
     <>
-      <ToolsBrowser initialVehicle={isVehicleId(vehicle) ? vehicle : undefined} />
+      <ToolsFromUrl />
       <ExplainerCards
         eyebrow="Reading a part listing"
         title="Each label answers a different question"

@@ -6,8 +6,8 @@ import FaqSection from "@/components/ui/FaqSection";
 import Reveal from "@/components/ui/Reveal";
 import BgImage from "@/components/ui/BgImage";
 import { Eyebrow, container } from "@/components/ui/SectionTitle";
-import GuidesBrowser from "@/components/finance-guides/GuidesBrowser";
 import { educationCards, faqs, glossary } from "@/components/finance-guides/data";
+import GuidesFromUrl from "@/components/url-params/GuidesFromUrl";
 
 export const metadata: Metadata = {
   title: "Finance Guides — DriverXtra",
@@ -15,9 +15,7 @@ export const metadata: Metadata = {
     "Learn vehicle-finance terms, compare key choices and understand common costs. Educational guides, not lender offers or personal financial advice.",
 };
 
-export default async function FinanceGuidesPage({ searchParams }: { searchParams: Promise<{ guide?: string }> }) {
-  const { guide } = await searchParams;
-
+export default function FinanceGuidesPage() {
   return (
     <>
       <section className="relative overflow-hidden bg-navy text-white">
@@ -56,7 +54,7 @@ export default async function FinanceGuidesPage({ searchParams }: { searchParams
         </div>
       </section>
 
-      <GuidesBrowser initialGuide={guide} />
+      <GuidesFromUrl />
 
       <section className="bg-slate-50 py-16">
         <div className={container}>

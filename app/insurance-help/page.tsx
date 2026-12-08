@@ -4,18 +4,16 @@ import Reveal from "@/components/ui/Reveal";
 import BgImage from "@/components/ui/BgImage";
 import SectionTitle, { Eyebrow, container } from "@/components/ui/SectionTitle";
 import InsuranceTabBar from "@/components/compare-insurance/InsuranceTabBar";
-import HelpTopics from "@/components/insurance-help/HelpTopics";
 import IssueRouter from "@/components/insurance-help/IssueRouter";
 import { isHelpTopicId, whoHandles } from "@/components/insurance-help/data";
+import HelpTopicsFromUrl from "@/components/url-params/HelpTopicsFromUrl";
 
 export const metadata: Metadata = {
   title: "Insurance Help — DriverXtra",
   description: "Find answers, identify who owns an issue, and choose a safe next step.",
 };
 
-export default async function InsuranceHelpPage({ searchParams }: { searchParams: Promise<{ topic?: string }> }) {
-  const { topic } = await searchParams;
-
+export default function InsuranceHelpPage() {
   return (
     <>
       <section className="relative overflow-hidden bg-navy text-white">
@@ -56,7 +54,7 @@ export default async function InsuranceHelpPage({ searchParams }: { searchParams
       <section id="help-topics" className="scroll-mt-40 bg-white py-16">
         <div className={container}>
           <SectionTitle eyebrow="Topics" title="What do you need help with?" />
-          <HelpTopics initialTopic={isHelpTopicId(topic) ? topic : undefined} />
+          <HelpTopicsFromUrl />
         </div>
       </section>
 

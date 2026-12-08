@@ -6,8 +6,8 @@ import FaqSection from "@/components/ui/FaqSection";
 import Reveal from "@/components/ui/Reveal";
 import BgImage from "@/components/ui/BgImage";
 import { Eyebrow, container } from "@/components/ui/SectionTitle";
-import PartnerDirectory from "@/components/finance-partners/PartnerDirectory";
-import { customerTypes, faqs, howWeWork, productTypes, type Customer } from "@/components/finance-partners/data";
+import { faqs, howWeWork } from "@/components/finance-partners/data";
+import PartnerDirectoryFromUrl from "@/components/url-params/PartnerDirectoryFromUrl";
 
 export const metadata: Metadata = {
   title: "Finance Partners — DriverXtra",
@@ -15,13 +15,7 @@ export const metadata: Metadata = {
     "Learn about participating third-party finance providers, the products they may offer in your market and what happens before you choose to continue.",
 };
 
-type PageProps = { searchParams: Promise<{ product?: string; customer?: string }> };
-
-export default async function FinancePartnersPage({ searchParams }: PageProps) {
-  const { product, customer } = await searchParams;
-  const initialProduct = productTypes.find((p) => p.toLowerCase() === product?.toLowerCase());
-  const initialCustomer = customerTypes.find((c) => c.toLowerCase() === customer?.toLowerCase()) as Customer | undefined;
-
+export default function FinancePartnersPage() {
   return (
     <>
       <section className="relative overflow-hidden bg-navy text-white">
@@ -61,7 +55,7 @@ export default async function FinancePartnersPage({ searchParams }: PageProps) {
       </section>
 
       {/* Remount when the query changes so menu links re-apply their filter. */}
-      <PartnerDirectory key={`${product}|${customer}`} initialProduct={initialProduct} initialCustomer={initialCustomer} />
+      <PartnerDirectoryFromUrl />
 
       <section id="how-we-work" className="scroll-mt-28 bg-white pb-20">
         <div className={container}>

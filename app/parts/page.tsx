@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import FaqSection from "@/components/ui/FaqSection";
 import ExplainerCards from "@/components/ui/ExplainerCards";
-import PartsBrowser from "@/components/parts/PartsBrowser";
 import ChoosingParts from "@/components/parts/ChoosingParts";
-import { categoryPresets, faqs, isVehicleId, partQuestions, typePresets } from "@/components/parts/data";
+import { faqs, partQuestions } from "@/components/parts/data";
+import PartsFromUrl from "@/components/url-params/PartsFromUrl";
 
 export const metadata: Metadata = {
   title: "Shop All Parts & Accessories — DriverXtra",
@@ -11,22 +11,10 @@ export const metadata: Metadata = {
     "Shop OEM, aftermarket, refurbished and performance parts. Check compatibility with your vehicle and review fitment before you buy.",
 };
 
-type PageProps = {
-  /** From footer / menu links, e.g. /parts?type=oem or /parts?category=filters. */
-  searchParams: Promise<{ type?: string; category?: string; q?: string; vehicle?: string }>;
-};
-
-export default async function PartsPage({ searchParams }: PageProps) {
-  const { type, category, q, vehicle } = await searchParams;
-
+export default function PartsPage() {
   return (
     <>
-      <PartsBrowser
-        initialVehicle={isVehicleId(vehicle) ? vehicle : undefined}
-        initialTypes={type ? typePresets[type] : undefined}
-        initialCategories={category ? categoryPresets[category] : undefined}
-        initialQuery={q?.slice(0, 60)}
-      />
+      <PartsFromUrl />
       <ExplainerCards
         eyebrow="Reading a part listing"
         title="Four separate questions for every part"

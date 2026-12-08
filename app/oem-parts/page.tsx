@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import FaqSection from "@/components/ui/FaqSection";
 import ExplainerCards from "@/components/ui/ExplainerCards";
-import OemBrowser from "@/components/oem-parts/OemBrowser";
-import { isVehicleId } from "@/components/parts/data";
 import { faqs, listingChecks } from "@/components/oem-parts/data";
+import OemFromUrl from "@/components/url-params/OemFromUrl";
 
 export const metadata: Metadata = {
   title: "OEM Parts — DriverXtra",
@@ -11,16 +10,10 @@ export const metadata: Metadata = {
     "Browse OEM-classified parts from participating sellers. Review the exact part number, product details and evidence before you buy.",
 };
 
-type PageProps = {
-  searchParams: Promise<{ vehicle?: string }>;
-};
-
-export default async function OemPartsPage({ searchParams }: PageProps) {
-  const { vehicle } = await searchParams;
-
+export default function OemPartsPage() {
   return (
     <>
-      <OemBrowser initialVehicle={isVehicleId(vehicle) ? vehicle : undefined} />
+      <OemFromUrl />
       <ExplainerCards
         eyebrow="Reading a part listing"
         title="Five separate checks on every listing"

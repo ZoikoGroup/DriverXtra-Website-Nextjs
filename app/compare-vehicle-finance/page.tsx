@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import FaqSection from "@/components/ui/FaqSection";
-import FinanceComparison, { type FinanceMode } from "@/components/finance/FinanceComparison";
 import { FinanceDisclosures, UnderstandingFigures } from "@/components/finance/FinanceInfo";
 import { faqs } from "@/components/finance/data";
+import FinanceComparisonFromUrl from "@/components/url-params/FinanceComparisonFromUrl";
 
 export const metadata: Metadata = {
   title: "Compare Vehicle Finance — DriverXtra",
@@ -10,19 +10,10 @@ export const metadata: Metadata = {
     "See loan and lease options from third-party providers side by side, with the costs that matter explained.",
 };
 
-type PageProps = {
-  /** ?mode=leases or ?mode=estimate from menu links. */
-  searchParams: Promise<{ mode?: string }>;
-};
-
-const isMode = (value: string | undefined): value is FinanceMode => value === "loans" || value === "leases" || value === "estimate";
-
-export default async function CompareVehicleFinancePage({ searchParams }: PageProps) {
-  const { mode } = await searchParams;
-
+export default function CompareVehicleFinancePage() {
   return (
     <>
-      <FinanceComparison initialMode={isMode(mode) ? mode : "loans"} />
+      <FinanceComparisonFromUrl />
       <UnderstandingFigures />
       <FinanceDisclosures />
       <FaqSection
