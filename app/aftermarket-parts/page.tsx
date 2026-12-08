@@ -1,9 +1,10 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import FaqSection from "@/components/ui/FaqSection";
 import ExplainerCards from "@/components/ui/ExplainerCards";
-import PartsBrowser from "@/components/parts/PartsBrowser";
+import AftermarketPartsBrowser from "@/components/parts/AftermarketPartsBrowser";
 import ChoosingParts from "@/components/parts/ChoosingParts";
-import { faqs, isVehicleId, partQuestions } from "@/components/parts/data";
+import { faqs, partQuestions } from "@/components/parts/data";
 
 export const metadata: Metadata = {
   title: "Aftermarket Parts — DriverXtra",
@@ -11,21 +12,12 @@ export const metadata: Metadata = {
     "Shop aftermarket, refurbished and performance parts from participating sellers, and review fitment and road-use notes before you buy.",
 };
 
-type PageProps = {
-  searchParams: Promise<{ vehicle?: string; q?: string }>;
-};
-
-export default async function AftermarketPartsPage({ searchParams }: PageProps) {
-  const { vehicle, q } = await searchParams;
-
+export default function AftermarketPartsPage() {
   return (
     <>
-      <PartsBrowser
-        activeCard="aftermarket"
-        shortTypeLabels
-        initialVehicle={isVehicleId(vehicle) ? vehicle : undefined}
-        initialQuery={q?.slice(0, 60)}
-      />
+      <Suspense fallback={null}>
+        <AftermarketPartsBrowser />
+      </Suspense>
       <ExplainerCards
         eyebrow="Reading a part listing"
         title="Four separate questions for every part"
