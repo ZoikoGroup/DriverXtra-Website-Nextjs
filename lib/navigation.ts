@@ -183,6 +183,8 @@ export const footerColumns: LinkGroup[] = [
     links: [
       "Automotive Insights",
       "Market Trends & Price Indices",
+      "Regional Reports",
+      "Supply & Demand",
       "Ownership Cost Guides",
       "EV & Charging Guides",
       "Buying & Selling Guides",
@@ -453,6 +455,8 @@ const pageLinks: Record<string, string> = {
   Newsroom: "/newsroom",
   "Automotive Insights": "/automative-insights",
   "Market Trends & Price Indices": "/market-trends-price-indices",
+  "Regional Reports": "/regional-reports",
+  "Supply & Demand": "/supply-demand",
   "Methodology & Data Standards": "/methodology-data-standards",
   "Help Center": "/Help-Center",
   "Contact DriverXtra": "/Contact-DriverXtra",
