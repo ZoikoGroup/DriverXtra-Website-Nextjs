@@ -1,0 +1,9 @@
+export { default as VehicleComparisonHeroSection } from "./VehicleComparisonHeroSection";
+export { default as Choose2To4VehiclesSection } from "./Choose2To4VehiclesSection";
+export { default as SideBySideComparisonSection } from "./SideBySideComparisonSection";
+export { default as RunningCostPerMileSection } from "./RunningCostPerMileSection";
+export { default as OwnershipCostSection } from "./OwnershipCostSection";
+export { default as SafetyRatingsAndWhatTheyCoverSection } from "./SafetyRatingsAndWhatTheyCoverSection";
+export { default as SharePrintOrReportAProblemSection } from "./SharePrintOrReportAProblemSection";
+export { default as WhereTheFiguresComeFromSection } from "./WhereTheFiguresComeFromSection";
+export { default as ComparisonQuestionsFaqSection } from "./ComparisonQuestionsFaqSection";
